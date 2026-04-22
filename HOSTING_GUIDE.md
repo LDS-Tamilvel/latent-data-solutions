@@ -1,73 +1,84 @@
 # Hosting Guide
 
-The cleanest deployment path for this codebase is Vercel + Supabase.
+## Important Constraint
 
-Official references:
+This is a full-stack Next.js app with:
 
-- Vercel Next.js overview: https://vercel.com/docs/concepts/next.js/overview
-- Vercel environment variables: https://vercel.com/docs/environment-variables
-- Google OAuth redirect URI rules: https://developers.google.com/identity/protocols/oauth2/web-server
-- Next.js security advisory for 14.x: https://nextjs.org/blog/security-update-2025-12-11
+- NextAuth authentication
+- OAuth callbacks
+- Prisma server queries
+- SQL Server persistence
 
-## Recommended architecture
+Because of that, GitHub Pages is not enough for the complete product. GitHub Pages can only host a static brochure site.
 
-- Vercel hosts the Next.js frontend and API routes
-- Supabase hosts PostgreSQL
-- Resend handles outbound email
-- Anthropic provides AI insights
+## Recommended Setup
 
-## 1. Prepare production environment variables
+Use GitHub for source control, then deploy the app from the repository to one of these:
 
-Set every variable from `.env.example` in your hosting dashboard.
+- Vercel
+- Azure App Service
+- Render
+- A Windows VPS / server running Node.js
 
-Critical values:
+## Best Fit for Your Requirement
 
-- `NEXT_PUBLIC_URL`
+Because you want data stored in `tamilvel-b\sqlexpress`, the most direct options are:
+
+1. Local or Windows-server hosting where the Node app can access that SQL Server instance
+2. Move production data to Azure SQL / SQL Server on a reachable host, then deploy the app from GitHub to Vercel or Azure App Service
+
+## Environment Variables
+
+Set every value from `.env.example` in your hosting platform.
+
+Most important:
+
+- `DATABASE_URL`
 - `NEXTAUTH_URL`
 - `NEXTAUTH_SECRET`
-- `DATABASE_URL`
-- `DIRECT_URL`
-- `ANTHROPIC_API_KEY`
-- `RESEND_API_KEY`
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `GITHUB_CLIENT_ID`
+- `GITHUB_CLIENT_SECRET`
 
-## 2. Deploy to Vercel
+## Build Commands
 
-1. Push this project to GitHub.
-2. Import the repository into Vercel.
-3. Add the environment variables for Production, Preview, and Development.
-4. Deploy.
+Install:
 
-Note:
-
-- Vercel documents that environment variable changes apply to new deployments, so redeploy after updating any secret.
-
-## 3. Run database migrations in production
-
-The `build` script already runs `prisma migrate deploy && next build`.
-
-## 4. Configure Google OAuth
-
-Add these redirect URIs to Google Cloud:
-
-- `http://localhost:3000/api/auth/callback/google`
-- `https://your-domain.com/api/auth/callback/google`
-
-Google requires the redirect URI to match exactly, including scheme, host, path, and trailing slash behavior.
-
-## 5. Attach a custom domain
-
-Once the first deployment succeeds, connect your production domain in Vercel and update:
-
-```env
-NEXT_PUBLIC_URL=https://your-domain.com
-NEXTAUTH_URL=https://your-domain.com
+```bash
+npm install
 ```
 
-## 6. Production checklist
+Build:
 
-- Set a strong `NEXTAUTH_SECRET`
-- Replace the seeded admin password
-- Verify contact emails from Resend
-- Confirm Supabase allows your production origin
-- Test login, contact form, demo saves, and admin access
-- Keep Next.js on a patched release line. This project is pinned to `14.2.35` because Next.js lists that as the patched 14.x version for the December 11, 2025 App Router security advisory.
+```bash
+npm run build
+```
+
+Database bootstrap:
+
+```bash
+npm run db:push
+npm run db:seed
+```
+
+## GitHub Flow
+
+Recommended flow:
+
+1. Keep the code in GitHub.
+2. Connect the repository to your hosting provider.
+3. Configure environment variables in the hosting dashboard.
+4. Run schema push and seed against the target SQL Server database.
+
+## If You Need a Static GitHub Pages Version
+
+You can create a second lightweight static marketing site later, but it would not include:
+
+- login
+- sign-up
+- admin dashboard
+- local SQL Server integration
+- OAuth

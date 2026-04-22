@@ -1,19 +1,19 @@
 :root {
-  --bg-canvas: #f4f8fc;
-  --bg-subtle: #e9f0f7;
-  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-canvas: #f3f1eb;
+  --bg-subtle: #ebe8de;
+  --bg-surface: rgba(255, 255, 255, 0.9);
   --bg-card-solid: #ffffff;
-  --border-soft: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --brand-primary: #1d4ed8;
-  --brand-secondary: #0f766e;
-  --brand-accent: #16a34a;
-  --brand-highlight: #f59e0b;
+  --border-soft: rgba(21, 37, 52, 0.1);
+  --border-strong: rgba(21, 37, 52, 0.18);
+  --text-primary: #152534;
+  --text-secondary: #314557;
+  --text-muted: #6b7c88;
+  --brand-primary: #123a63;
+  --brand-secondary: #0f7b6c;
+  --brand-accent: #c58b3d;
+  --brand-highlight: #d4a94e;
   --gradient-hero:
-    radial-gradient(circle at 10% 18%, rgba(29, 78, 216, 0.12), transparent 30%),
-    radial-gradient(circle at 88% 10%, rgba(15, 118, 110, 0.1), transparent 26%),
-    linear-gradient(180deg, #f9fbfd 0%, #eef4f9 48%, #e6eef6 100%);
+    radial-gradient(circle at 10% 18%, rgba(18, 58, 99, 0.12), transparent 30%),
+    radial-gradient(circle at 88% 10%, rgba(15, 123, 108, 0.12), transparent 26%),
+    linear-gradient(180deg, #f8f5ef 0%, #f2efe7 48%, #ebe5db 100%);
 }

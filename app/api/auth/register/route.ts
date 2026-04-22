@@ -18,18 +18,35 @@ export async function POST(request: NextRequest) {
     }
 
     const hashedPassword = await bcrypt.hash(data.password, 12);
+    const starterTrack = await prisma.track.findFirst({
+      orderBy: { displayOrder: "asc" }
+    });
 
-    const user = await prisma.user.create({
-      data: {
-        name: data.name,
-        email: data.email,
-        password: hashedPassword
-      },
-      select: {
-        id: true,
-        name: true,
-        email: true
+    const user = await prisma.$transaction(async (tx) => {
+      const createdUser = await tx.user.create({
+        data: {
+          name: data.name,
+          email: data.email,
+          password: hashedPassword
+        },
+        select: {
+          id: true,
+          name: true,
+          email: true
+        }
+      });
+
+      if (starterTrack) {
+        await tx.enrollment.create({
+          data: {
+            userId: createdUser.id,
+            trackId: starterTrack.id,
+            progress: 12
+          }
+        });
       }
+
+      return createdUser;
     });
 
     return NextResponse.json({ user }, { status: 201 });

@@ -1,77 +1,87 @@
-# Database Setup Guide
+# Database Setup
 
-This project is designed for Supabase Postgres with Prisma.
+This project now uses Microsoft SQL Server with Prisma.
 
-Official references:
+## Target Instance
 
-- Supabase Prisma guide: https://supabase.com/docs/guides/database/prisma
-- Supabase connection methods: https://supabase.com/docs/guides/database/connecting-to-postgres
-- Supabase Prisma troubleshooting: https://supabase.com/docs/guides/database/prisma/prisma-troubleshooting
+Your requested local SQL Server instance is:
 
-## 1. Create the database
+```text
+tamilvel-b\sqlexpress
+```
 
-1. Create a new Supabase project.
-2. Pick the region closest to your users.
-3. Save the generated database password securely.
+## 1. Create or confirm the database
 
-## 2. Copy the connection strings
+In SQL Server Management Studio, create a database named:
 
-In Supabase:
+```text
+LatentDataSolutions
+```
 
-1. Open `Project Settings -> Database`.
-2. Copy the pooled connection string into `DATABASE_URL`.
-3. Copy the direct connection string into `DIRECT_URL`.
+## 2. Configure the connection string
 
-Recommended for this Next.js deployment model:
-
-- `DATABASE_URL`: Supavisor transaction mode for application traffic on port `6543`
-- `DIRECT_URL`: direct connection for Prisma migrations on port `5432`
-
-Recommended pattern:
+Prisma's official SQL Server docs use JDBC-style connection strings. For a named instance with Windows authentication, use this format:
 
 ```env
-DATABASE_URL="postgresql://postgres:[PASSWORD]@[HOST]:6543/postgres?pgbouncer=true&connection_limit=1"
-DIRECT_URL="postgresql://postgres:[PASSWORD]@[HOST]:5432/postgres"
+DATABASE_URL="sqlserver://tamilvel-b\\sqlexpress;database=LatentDataSolutions;integratedSecurity=true;trustServerCertificate=true;"
 ```
 
-Why this split:
+If Windows authentication is not available in your setup, use a SQL login instead:
 
-- Supabase recommends a transaction pooler for temporary or serverless workloads.
-- Their Prisma troubleshooting guide recommends adding `pgbouncer=true` when using pooled connections to avoid prepared statement issues.
+```env
+DATABASE_URL="sqlserver://localhost:1433;database=LatentDataSolutions;user=sa;password=YOUR_PASSWORD;trustServerCertificate=true;"
+```
 
-## 3. Configure environment variables
+## 3. Copy env values
 
-Copy `.env.example` to `.env.local`, then fill in `DATABASE_URL`, `DIRECT_URL`, and `NEXTAUTH_SECRET`.
+Copy `.env.example` to `.env.local`, then set:
 
-## 4. Run Prisma
+- `DATABASE_URL`
+- `NEXTAUTH_SECRET`
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
+- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` if using Google sign-in
+- `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` if using GitHub sign-in
+
+## 4. Push the schema
 
 ```bash
-npm install
-npx prisma generate
-npx prisma migrate dev --name init
+npm run db:push
 ```
 
-## 5. Seed the admin user
+## 5. Seed the admin and tracks
 
 ```bash
 npm run db:seed
 ```
 
-Default seeded admin:
+This creates:
 
-- Email: `admin@latentdata.com`
-- Password: `admin123_changeme`
+- The admin user
+- Four seeded academy tracks
 
-Change that password immediately after first sign-in.
+## 6. Optional checks
 
-## 6. Optional Supabase RLS
-
-If you want database-level policies in addition to app-level authorization, apply the SQL in `SUPABASE_RLS.sql` from the Supabase SQL editor after migrations run.
-
-## 7. Verify the schema
+Open Prisma Studio:
 
 ```bash
 npm run studio
 ```
 
-You should see tables for users, sessions, accounts, contacts, demo sessions, AI usage logs, and page views.
+You should see tables for:
+
+- `users`
+- `accounts`
+- `sessions`
+- `verification_tokens`
+- `tracks`
+- `enrollments`
+- `lab_submissions`
+- `certificates`
+- `enquiries`
+- `ai_usage_logs`
+
+## Notes
+
+- SQL Server does not support Prisma `Json`, so structured lab payloads are stored as serialized strings.
+- If you deploy publicly, the deployed app must be able to reach the SQL Server instance you configure.

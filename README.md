@@ -1,13 +1,12 @@
-# Latent Data Solutions
+# Latent Data Solutions Academy
 
-Production-style full-stack portfolio and demo platform for a data analyst / Power Platform consultancy. The app includes:
+Elegant full-stack academy website for Latent Data Solutions with:
 
-- Public marketing pages for services, projects, and contact
-- A live data demo lab with CSV, JSON, YAML, and XLSX parsing
-- AI-assisted insight generation with Anthropic Claude
-- Credentials and Google authentication with NextAuth
-- Prisma + PostgreSQL persistence for contacts and saved demo sessions
-- Protected client dashboard and admin views
+- Corporate public website for programs, labs, certification, and admissions
+- Student authentication with manual sign-up plus Google and GitHub OAuth
+- SQL Server-backed persistence using Prisma
+- Practice-lab history, student dashboard, and admin operations dashboard
+- Seeded admin account and seeded learning tracks for SQL, Excel, Python, and AI
 
 ## Quick Start
 
@@ -17,16 +16,16 @@ Production-style full-stack portfolio and demo platform for a data analyst / Pow
 npm install
 ```
 
-2. Copy the env template:
+2. Copy the environment template and fill in your values:
 
 ```bash
-cp .env.example .env.local
+copy .env.example .env.local
 ```
 
-3. Configure Prisma and run the initial migration:
+3. Push the schema to SQL Server and seed the academy data:
 
 ```bash
-npx prisma migrate dev --name init
+npm run db:push
 npm run db:seed
 ```
 
@@ -38,15 +37,34 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+## Default Admin
+
+- Email: `admin@latentdata.com`
+- Password: `LDS_Admin@2026`
+
+Change both through environment variables before production use:
+
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
+
+## Database
+
+The project is configured for Microsoft SQL Server / SQL Express through Prisma using the `sqlserver` provider.
+
+Example local connection string from the Prisma SQL Server docs pattern:
+
+```env
+DATABASE_URL="sqlserver://tamilvel-b\\sqlexpress;database=LatentDataSolutions;integratedSecurity=true;trustServerCertificate=true;"
+```
+
+## Deployment Notes
+
+- GitHub is the source-control home for this project.
+- GitHub Pages alone cannot run this app because login, OAuth callbacks, Prisma, and SQL Server access need a server runtime.
+- For production, deploy from GitHub to Vercel, Azure App Service, Render, or a Windows server running Node.js.
+- If you must keep SQL Server local, self-host the app on infrastructure that can reach `tamilvel-b\sqlexpress`.
+
 ## Guides
 
 - Database setup: `DATABASE_SETUP.md`
-- Hosting and deployment: `HOSTING_GUIDE.md`
-
-## Suggested Production Stack
-
-- Frontend and API hosting: Vercel
-- Database: Supabase Postgres
-- Auth: NextAuth v5 + Prisma adapter
-- Emails: Resend
-- AI insights: Anthropic API
+- Hosting notes: `HOSTING_GUIDE.md`

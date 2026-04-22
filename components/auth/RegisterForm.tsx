@@ -3,11 +3,17 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { Github } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 
-export function RegisterForm() {
+interface RegisterFormProps {
+  googleEnabled: boolean;
+  githubEnabled: boolean;
+}
+
+export function RegisterForm({ googleEnabled, githubEnabled }: RegisterFormProps) {
   const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
@@ -16,7 +22,23 @@ export function RegisterForm() {
   return (
     <Card className="w-full max-w-md">
       <h1 className="font-display text-3xl font-bold text-slate-950">Create account</h1>
-      <p className="mt-3 text-sm text-slate-500">Create a portal account to save demo sessions and track projects.</p>
+      <p className="mt-3 text-sm text-slate-500">Create a student account to access programs, practice labs, and certification progress.</p>
+      {(googleEnabled || githubEnabled) && (
+        <div className="mt-6 space-y-3">
+          {googleEnabled && (
+            <Button type="button" variant="secondary" className="w-full" onClick={() => signIn("google", { callbackUrl: "/dashboard" })}>
+              <span className="mr-2 text-base font-bold text-[#DB4437]">G</span>
+              Sign up with Google
+            </Button>
+          )}
+          {githubEnabled && (
+            <Button type="button" variant="secondary" className="w-full" onClick={() => signIn("github", { callbackUrl: "/dashboard" })}>
+              <Github className="mr-2 h-4 w-4" />
+              Sign up with GitHub
+            </Button>
+          )}
+        </div>
+      )}
       <form
         className="mt-6 space-y-4"
         onSubmit={async (event) => {

@@ -14,7 +14,8 @@ export default function ContactPage() {
     email: "",
     phone: "",
     company: "",
-    service: "",
+    interest: "",
+    goal: "",
     message: ""
   });
 
@@ -22,11 +23,11 @@ export default function ContactPage() {
     <div className="mx-auto max-w-6xl px-6 py-16">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary-700">Contact</p>
-          <h1 className="mt-3 font-display text-4xl font-bold text-slate-950">Let&apos;s shape the right reporting and automation stack.</h1>
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary-700">Admissions</p>
+          <h1 className="mt-3 font-display text-4xl font-bold text-slate-950">Plan the right learning path for yourself or your team.</h1>
           <p className="mt-6 text-lg leading-8 text-slate-600">
-            Share your reporting pain points, the tools your team already uses, and the outcome you need. The contact
-            form writes to the database and can email alerts when configured.
+            Share the track you care about, your target outcome, and whether this is for self-learning, placement, or
+            internal team upskilling. The form writes directly to the local academy database.
           </p>
         </div>
         <Card>
@@ -53,7 +54,8 @@ export default function ContactPage() {
                   email: "",
                   phone: "",
                   company: "",
-                  service: "",
+                  interest: "",
+                  goal: "",
                   message: ""
                 });
               }
@@ -84,19 +86,26 @@ export default function ContactPage() {
                 onChange={(event) => setForm((current) => ({ ...current, company: event.target.value }))}
               />
             </div>
-            <Input
-              placeholder="Service needed"
-              value={form.service}
-              onChange={(event) => setForm((current) => ({ ...current, service: event.target.value }))}
-            />
+            <div className="grid gap-4 md:grid-cols-2">
+              <Input
+                placeholder="Interested track (SQL / Excel / Python / AI)"
+                value={form.interest}
+                onChange={(event) => setForm((current) => ({ ...current, interest: event.target.value }))}
+              />
+              <Input
+                placeholder="Primary goal"
+                value={form.goal}
+                onChange={(event) => setForm((current) => ({ ...current, goal: event.target.value }))}
+              />
+            </div>
             <Textarea
-              placeholder="Tell us about the reporting, automation, or dashboard challenge."
+              placeholder="Tell us what outcome you want from the academy."
               value={form.message}
               onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))}
             />
             {status && <p className="text-sm text-slate-600">{status}</p>}
             <Button type="submit" disabled={loading}>
-              {loading ? "Sending..." : "Send enquiry"}
+              {loading ? "Sending..." : "Send admission enquiry"}
             </Button>
           </form>
         </Card>

@@ -5,7 +5,7 @@ import { MessageCircle } from "lucide-react";
 export function WhatsAppButton() {
   const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
   const message = encodeURIComponent(
-    process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ?? "Hi, I would like help with dashboards or automation."
+    process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ?? "Hi, I want to know more about the Latent Data Solutions academy."
   );
 
   if (!number) return null;

@@ -34,7 +34,7 @@ export function DemoLabClient() {
   const handleSave = async () => {
     if (!analysis) return;
 
-    setStatus("Saving session...");
+    setStatus("Saving lab...");
 
     const response = await fetch("/api/demo-session", {
       method: "POST",
@@ -47,7 +47,8 @@ export function DemoLabClient() {
         schema: analysis.schema,
         kpis: analysis.kpis,
         chartData: analysis.charts,
-        aiInsight: insight || undefined
+        aiInsight: insight || undefined,
+        trackSlug: "sql-mastery"
       })
     });
 
@@ -60,20 +61,20 @@ export function DemoLabClient() {
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <FileUploader onFileSelect={handleFile} isBusy={isParsing} />
         <Card className="bg-gradient-to-br from-primary/5 via-white to-secondary/5">
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary-700">Live Demo Lab</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary-700">Live Practice Lab</p>
           <h1 className="mt-3 font-display text-3xl font-bold text-slate-950 md:text-4xl">
             Upload data. Detect key columns. Generate business meaning.
           </h1>
           <p className="mt-4 text-sm leading-7 text-slate-600">
-            The demo lab now focuses on practical analysis: key dimensions, important numeric drivers, likely KPI
-            columns, distributions, and business-facing insight summaries based on the structure of your uploaded data.
+            The lab focuses on practical analysis: key dimensions, important numeric drivers, likely KPI columns,
+            distributions, and business-facing insight summaries based on the structure of your uploaded data.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button onClick={handleInsight} disabled={!analysis || isLoading}>
               {isLoading ? "Generating..." : "Generate AI insight"}
             </Button>
             <Button variant="secondary" onClick={handleSave} disabled={!analysis}>
-              Save session
+              Save lab
             </Button>
             <Button
               variant="ghost"
@@ -87,7 +88,7 @@ export function DemoLabClient() {
             </Button>
           </div>
           <p className="mt-5 text-sm text-slate-500">
-            {session?.user ? `Signed in as ${session.user.email}` : "Sign in to keep a history of demo sessions."}
+            {session?.user ? `Signed in as ${session.user.email}` : "Sign in to keep a history of practice labs."}
           </p>
           {(status || error || insightError) && (
             <p className="mt-4 text-sm text-slate-600">{status || error || insightError}</p>

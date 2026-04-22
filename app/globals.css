@@ -11,8 +11,9 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 25%),
-    linear-gradient(180deg, #fbfdff 0%, #f2f7fb 55%, #ecf3f8 100%);
+    radial-gradient(circle at top left, rgba(18, 58, 99, 0.08), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(15, 123, 108, 0.08), transparent 20%),
+    linear-gradient(180deg, #faf8f3 0%, #f3f0e7 55%, #ece6db 100%);
   color: var(--text-primary);
   min-height: 100vh;
 }
@@ -27,14 +28,14 @@ a {
 }
 
 ::selection {
-  background: rgba(20, 184, 166, 0.24);
+  background: rgba(15, 123, 108, 0.24);
   color: white;
 }
 
 .page-shell {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background-image: linear-gradient(rgba(21, 37, 52, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 37, 52, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
 .prose-invert {

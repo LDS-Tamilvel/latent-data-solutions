@@ -11,7 +11,8 @@ export const contactSchema = z.object({
   email: z.string().email(),
   phone: z.string().max(30).optional().or(z.literal("")),
   company: z.string().max(80).optional().or(z.literal("")),
-  service: z.string().max(80).optional().or(z.literal("")),
+  interest: z.string().max(80).optional().or(z.literal("")),
+  goal: z.string().max(120).optional().or(z.literal("")),
   message: z.string().min(10).max(3000)
 });
 
@@ -52,6 +53,7 @@ export const aiInsightSchema = z.object({
 });
 
 export const demoSessionSchema = z.object({
+  trackSlug: z.string().optional(),
   fileName: z.string().min(1),
   fileType: z.string().min(1),
   rowCount: z.number().nonnegative(),

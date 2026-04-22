@@ -11,9 +11,9 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   }
 
   return (
-    <div className="min-h-screen bg-sand px-6 py-8 text-slate-950">
+    <div className="min-h-screen bg-[linear-gradient(180deg,#f8f5ef_0%,#f1ede4_100%)] px-6 py-8 text-slate-950">
       <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[280px_1fr]">
-        <Sidebar />
+        <Sidebar userName={session.user.name ?? "Learner"} role={session.user.role} />
         <main>{children}</main>
       </div>
     </div>

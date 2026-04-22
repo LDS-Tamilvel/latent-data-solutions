@@ -15,16 +15,16 @@ export const metadata: Metadata = {
     template: "%s | Latent Data Solutions"
   },
   description:
-    "Power BI dashboards, Power Platform automation, and AI-assisted analytics for teams that need faster decisions.",
+    "Professional data academy for SQL, Excel, Python, AI, practical labs, and certification-ready learning paths.",
   openGraph: {
     title: "Latent Data Solutions",
-    description: "Turn operational data into dashboards, automation, and AI-backed insights.",
+    description: "Learn SQL, Excel, Python, and AI through structured programs, labs, and certification pathways.",
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
     title: "Latent Data Solutions",
-    description: "Power BI dashboards, automation, and AI-backed analytics."
+    description: "Corporate learning platform for modern data skills and certification."
   }
 };
 

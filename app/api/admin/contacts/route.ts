@@ -9,9 +9,9 @@ export async function GET() {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const contacts = await prisma.contact.findMany({
+  const enquiries = await prisma.enquiry.findMany({
     orderBy: { createdAt: "desc" }
   });
 
-  return NextResponse.json({ contacts });
+  return NextResponse.json({ enquiries });
 }
